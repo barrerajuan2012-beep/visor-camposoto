@@ -66,6 +66,12 @@
           "timeout_ms": 20000
         },
         {
+          "id": "coeficiente-mareas",
+          "file": "coeficiente-mareas.png",
+          "selector": "div.titulo_seccion_fondo:has(.grafico_estado_actual_fondo):has-text(\"COEFICIENTE DE MAREAS\") > .grafico_estado_actual_fondo > .grafico_estado_actual_texto",
+          "timeout_ms": 20000
+        },
+        {
           "id": "curva-mareas",
           "file": "curva-mareas.png",
           "selector": ".grafico_pleamares_bajamares.margen_grafico_pleamares",

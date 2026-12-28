@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T18:05:32.592990+00:00",
+  "updated_at": "2026-12-28T21:12:12.522930+00:00",
   "ok": true,
   "errors": [],
   "source_urls": {
@@ -34,6 +34,12 @@
     "actividad": {
       "file": "captures/actividad.png",
       "captured_at": "2026-12-28T18:05:32.451966+00:00",
+      "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
+      "error": null
+    },
+    "coeficiente-mareas": {
+      "file": "captures/coeficiente-mareas.png",
+      "captured_at": "2026-12-28T21:12:12.522916+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     }
