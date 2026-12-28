@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T15:56:19.712533+00:00",
+  "updated_at": "2026-12-28T18:04:01.266488+00:00",
   "ok": true,
   "errors": [],
   "source_urls": {
@@ -9,31 +9,31 @@
   "captures": {
     "windguru": {
       "file": "captures/windguru.png",
-      "captured_at": "2026-12-28T15:56:13.122373+00:00",
+      "captured_at": "2026-12-28T18:03:54.674366+00:00",
       "source_url": "https://www.windguru.cz/1366594",
       "error": null
     },
     "presion": {
       "file": "captures/presion.png",
-      "captured_at": "2026-12-28T15:56:19.154088+00:00",
+      "captured_at": "2026-12-28T18:04:00.735348+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     },
     "estado-marea": {
       "file": "captures/estado-marea.png",
-      "captured_at": "2026-12-28T15:56:19.303287+00:00",
+      "captured_at": "2026-12-28T18:04:00.881186+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     },
     "curva-mareas": {
       "file": "captures/curva-mareas.png",
-      "captured_at": "2026-12-28T15:56:19.445377+00:00",
+      "captured_at": "2026-12-28T18:04:01.015258+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     },
     "actividad": {
       "file": "captures/actividad.png",
-      "captured_at": "2026-12-28T15:56:19.571636+00:00",
+      "captured_at": "2026-12-28T18:04:01.155940+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     }
