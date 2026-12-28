@@ -1,10 +1,11 @@
 {
-  "updated_at": "2026-12-28T21:12:12.522930+00:00",
+  "updated_at": "2026-12-28T21:29:42.937136+00:00",
   "ok": true,
   "errors": [],
   "source_urls": {
     "Windguru": "https://www.windguru.cz/1366594",
-    "Tabla de mareas": "https://tablademareas.com/es/cadiz/san-fernando"
+    "Tabla de mareas": "https://tablademareas.com/es/cadiz/san-fernando",
+    "Actividad de pesca": "https://tablademareas.com/es/cadiz/san-fernando/prevision/pesca"
   },
   "captures": {
     "windguru": {
@@ -43,5 +44,54 @@
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     }
+  },
+  "fishing_forecast": {
+    "days": [
+      {
+        "day": "Lunes",
+        "date": "28",
+        "month": "DIC",
+        "activity": "MEDIA"
+      },
+      {
+        "day": "Martes",
+        "date": "29",
+        "month": "DIC",
+        "activity": "ALTA"
+      },
+      {
+        "day": "Miércoles",
+        "date": "30",
+        "month": "DIC",
+        "activity": "ALTA"
+      },
+      {
+        "day": "Jueves",
+        "date": "31",
+        "month": "DIC",
+        "activity": "MEDIA"
+      },
+      {
+        "day": "Viernes",
+        "date": "01",
+        "month": "ENE",
+        "activity": "BAJA"
+      },
+      {
+        "day": "Sábado",
+        "date": "02",
+        "month": "ENE",
+        "activity": "MEDIA"
+      },
+      {
+        "day": "Domingo",
+        "date": "03",
+        "month": "ENE",
+        "activity": "MEDIA"
+      }
+    ],
+    "captured_at": "2026-12-28T21:29:42.937136+00:00",
+    "source_url": "https://tablademareas.com/es/cadiz/san-fernando/prevision/pesca",
+    "error": null
   }
 }

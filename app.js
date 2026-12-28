@@ -6,6 +6,13 @@ const installButton = document.querySelector("#install");
 const shareButton = document.querySelector("#share");
 const shareStatus = document.querySelector("#share-status");
 const shareUrl = document.querySelector("#share-url");
+const fishingList = document.querySelector("#fishing-forecast-list");
+const fishingStatus = document.querySelector("#fishing-status");
+const fishingActivityLevels = {
+  ALTA: { label: "Alta", className: "alta" },
+  MEDIA: { label: "Media", className: "media" },
+  BAJA: { label: "Baja", className: "baja" },
+};
 let updateInProgress = false;
 
 function showCaptureState(captureId, capture) {
@@ -53,6 +60,44 @@ function formatDate(value) {
   }).format(date);
 }
 
+function showFishingForecast(forecast) {
+  fishingList.replaceChildren();
+  if (!Array.isArray(forecast?.days) || forecast.days.length === 0) {
+    fishingStatus.textContent = forecast?.error
+      ? "No se pudo cargar la previsión. Consulta la fuente original."
+      : "La previsión aparecerá tras la próxima actualización.";
+    return;
+  }
+
+  for (const [index, day] of forecast.days.entries()) {
+    const item = document.createElement("li");
+    const dayLabel = document.createElement("span");
+    const weekday = String(day.day || "").toLocaleLowerCase("es-ES");
+    const date = [day.date, String(day.month || "").toLocaleLowerCase("es-ES")]
+      .filter(Boolean)
+      .join(" ");
+    dayLabel.className = "fishing-day";
+    dayLabel.textContent = index === 0
+      ? `Hoy · ${weekday}, ${date}`
+      : `${weekday}, ${date}`;
+
+    const level = fishingActivityLevels[String(day.activity || "").toUpperCase()];
+    const activity = document.createElement("span");
+    activity.className = "fishing-activity";
+    activity.textContent = level?.label || "Sin dato";
+    if (level) activity.classList.add(`fishing-activity--${level.className}`);
+
+    item.append(dayLabel, activity);
+    fishingList.append(item);
+  }
+
+  if (forecast.error) {
+    fishingStatus.textContent = `No se pudo actualizar; se muestra la última previsión válida (${formatDate(forecast.captured_at)}).`;
+  } else {
+    fishingStatus.textContent = `Actualizado: ${formatDate(forecast.captured_at)}.`;
+  }
+}
+
 async function updateDashboard() {
   if (updateInProgress) return;
   updateInProgress = true;
@@ -70,13 +115,21 @@ async function updateDashboard() {
     if (status.source_urls?.["Tabla de mareas"]) {
       document.querySelector("#tides-link").href = status.source_urls["Tabla de mareas"];
     }
+    if (status.source_urls?.["Actividad de pesca"]) {
+      document.querySelector("#fishing-link").href = status.source_urls["Actividad de pesca"];
+    }
     for (const [captureId, capture] of Object.entries(captures)) {
       showCaptureState(captureId, capture);
     }
+    showFishingForecast(status.fishing_forecast);
     const dates = Object.values(captures)
       .map((capture) => capture.captured_at)
       .filter(Boolean)
       .sort();
+    if (status.fishing_forecast?.captured_at) {
+      dates.push(status.fishing_forecast.captured_at);
+      dates.sort();
+    }
     updatedLabel.textContent = dates.length
       ? formatDate(dates[dates.length - 1])
       : status.updated_at
@@ -84,7 +137,7 @@ async function updateDashboard() {
         : "Aún no hay capturas";
 
     if (status.errors?.length) {
-      healthLabel.textContent = `${status.errors.length} recorte(s) con error`;
+      healthLabel.textContent = `${status.errors.length} elemento(s) con error`;
       healthLabel.classList.add("is-error");
     } else if (dates.length) {
       healthLabel.textContent = "Capturas al día";
@@ -111,7 +164,7 @@ shareButton.addEventListener("click", async () => {
     try {
       await navigator.share({
         title: "Camposoto hoy",
-        text: "Parte diario de viento y mareas.",
+        text: "Parte diario de viento, mareas y actividad de pesca.",
         url: window.location.href,
       });
       shareStatus.textContent = "Enlace compartido.";

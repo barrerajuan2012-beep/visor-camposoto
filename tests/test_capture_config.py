@@ -9,6 +9,7 @@ from capture import (
     ConfigError,
     apply_privacy_choice,
     check_blocking_ui,
+    extract_fishing_forecast,
     load_config,
 )
 
@@ -72,6 +73,31 @@ class CaptureConfigTests(unittest.TestCase):
         with self.assertRaisesRegex(ConfigError, "ruta relativa"):
             load_config(path)
 
+    def test_rejects_incomplete_fishing_forecast_config(self):
+        path = self.write_config(
+            {
+                "sources": [
+                    {
+                        "name": "Test",
+                        "url": "https://example.com",
+                        "captures": [
+                            {"id": "test", "file": "test.png", "selector": "#chart"}
+                        ],
+                        "fishing_forecast": {
+                            "url": "https://example.com/fishing",
+                            "cards_selector": ".card",
+                            "day_selector": ".day",
+                            "date_selector": ".date",
+                            "month_selector": ".month",
+                            "expected_days": 7,
+                        },
+                    }
+                ]
+            }
+        )
+        with self.assertRaisesRegex(ConfigError, "activity_selector"):
+            load_config(path)
+
     def test_privacy_prompt_stops_capture_until_user_choice(self):
         page = MagicMock()
         page.get_by_text.return_value.first.is_visible.return_value = True
@@ -108,6 +134,54 @@ class CaptureConfigTests(unittest.TestCase):
             [args.args[0] for args in page.wait_for_timeout.call_args_list],
             [500, 800],
         )
+
+
+class FishingForecastTests(unittest.TestCase):
+    def setUp(self):
+        self.page = MagicMock()
+        self.source = {
+            "name": "Tabla de mareas",
+            "url": "https://example.com/tides",
+            "blocking_texts": [],
+            "settle_ms": 0,
+        }
+        self.config = {
+            "url": "https://example.com/fishing",
+            "cards_selector": ".card",
+            "day_selector": ".day",
+            "date_selector": ".date",
+            "month_selector": ".month",
+            "activity_selector": ".activity",
+            "expected_days": 2,
+            "settle_ms": 0,
+        }
+        self.page.locator.return_value.evaluate_all.return_value = [
+            {"day": "Lunes", "date": "28", "month": "DIC", "activity": "media"},
+            {"day": "Martes", "date": "29", "month": "DIC", "activity": "ALTA"},
+        ]
+
+    def test_extracts_day_date_and_activity(self):
+        forecast = extract_fishing_forecast(self.page, self.source, self.config)
+
+        self.assertEqual(
+            forecast,
+            [
+                {"day": "Lunes", "date": "28", "month": "DIC", "activity": "MEDIA"},
+                {"day": "Martes", "date": "29", "month": "DIC", "activity": "ALTA"},
+            ],
+        )
+
+    def test_rejects_unexpected_number_of_forecast_days(self):
+        self.page.locator.return_value.evaluate_all.return_value.pop()
+
+        with self.assertRaisesRegex(RuntimeError, "Se esperaban 2 días"):
+            extract_fishing_forecast(self.page, self.source, self.config)
+
+    def test_rejects_unknown_activity_level(self):
+        self.page.locator.return_value.evaluate_all.return_value[0]["activity"] = "EXTREMA"
+
+        with self.assertRaisesRegex(RuntimeError, "Actividad no reconocida"):
+            extract_fishing_forecast(self.page, self.source, self.config)
 
 
 if __name__ == "__main__":

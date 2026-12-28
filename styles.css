@@ -123,6 +123,29 @@ body {
 .capture-frame.is-empty .capture-zoom-hint { display: none; }
 .section-title { margin: 20px 0 10px; font-size: 16px; }
 .graph-frame { margin: 14px 0 0; }
+.fishing-status { margin: 0 0 4px; color: var(--ink-soft); font-size: 11px; }
+.fishing-forecast-list { margin: 0; padding: 0; list-style: none; }
+.fishing-forecast-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.fishing-day { color: #263d45; font-size: 13px; font-weight: 600; }
+.fishing-activity {
+  flex: 0 0 auto;
+  min-width: 62px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: center;
+}
+.fishing-activity--alta { color: #236a4a; background: #e2f4e9; }
+.fishing-activity--media { color: #805c16; background: #fff2d6; }
+.fishing-activity--baja { color: #6b7478; background: #edf0f1; }
 .wind-panel .capture-frame { overflow-x: auto; overflow-y: hidden; }
 .wind-panel .capture-frame img { width: auto; max-width: none; }
 .wind-panel .capture-frame { min-height: 95px; }

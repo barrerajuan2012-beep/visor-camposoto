@@ -71,6 +71,40 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
             raise ConfigError(f"'storage_state' debe ser una ruta local relativa en {source['name']!r}.")
         source["storage_state"] = state_file.as_posix()
 
+        fishing_forecast = source.get("fishing_forecast")
+        if fishing_forecast is not None:
+            if not isinstance(fishing_forecast, dict):
+                raise ConfigError(f"'fishing_forecast' no válido para {source['name']!r}.")
+            forecast_url = fishing_forecast.get("url")
+            parsed_forecast_url = (
+                urlparse(forecast_url) if isinstance(forecast_url, str) else None
+            )
+            if (
+                not parsed_forecast_url
+                or parsed_forecast_url.scheme not in {"http", "https"}
+                or not parsed_forecast_url.netloc
+            ):
+                raise ConfigError(f"URL no válida para la previsión de {source['name']!r}.")
+            for key in (
+                "cards_selector",
+                "day_selector",
+                "date_selector",
+                "month_selector",
+                "activity_selector",
+            ):
+                if not isinstance(fishing_forecast.get(key), str) or not fishing_forecast[key]:
+                    raise ConfigError(
+                        f"'fishing_forecast.{key}' debe ser texto para {source['name']!r}."
+                    )
+            if (
+                not isinstance(fishing_forecast.get("expected_days"), int)
+                or fishing_forecast["expected_days"] <= 0
+            ):
+                raise ConfigError(
+                    f"'fishing_forecast.expected_days' debe ser un entero positivo "
+                    f"para {source['name']!r}."
+                )
+
         for block in blocks:
             if not isinstance(block, dict) or not block.get("id") or not block.get("file"):
                 raise ConfigError(f"Cada recorte de {source['name']!r} necesita 'id' y 'file'.")
@@ -164,6 +198,63 @@ def check_blocking_ui(page: Any, source: dict[str, Any]) -> None:
             f"La página de {source['name']} sigue mostrando el aviso de privacidad "
             "tras intentar guardar la preferencia."
         )
+
+
+def extract_fishing_forecast(
+    page: Any,
+    source: dict[str, Any],
+    forecast_config: dict[str, Any],
+) -> list[dict[str, str]]:
+    page.goto(
+        forecast_config["url"],
+        wait_until=source.get("wait_until", "domcontentloaded"),
+        timeout=forecast_config.get("timeout_ms", 45000),
+    )
+    page.wait_for_timeout(
+        forecast_config.get("settle_ms", source.get("settle_ms", 5000))
+    )
+    check_blocking_ui(page, source)
+
+    selectors = {
+        "day": forecast_config["day_selector"],
+        "date": forecast_config["date_selector"],
+        "month": forecast_config["month_selector"],
+        "activity": forecast_config["activity_selector"],
+    }
+    cards = page.locator(forecast_config["cards_selector"])
+    cards.first.wait_for(
+        state="visible",
+        timeout=forecast_config.get("timeout_ms", 20000),
+    )
+    entries = cards.evaluate_all(
+        """(cards, selectors) => cards.map((card) =>
+          Object.fromEntries(Object.entries(selectors).map(([field, selector]) => [
+            field,
+            card.querySelector(selector)?.textContent?.trim() || "",
+          ]))
+        )""",
+        selectors,
+    )
+    expected_days = forecast_config["expected_days"]
+    if len(entries) != expected_days:
+        raise RuntimeError(
+            f"Se esperaban {expected_days} días de actividad y se encontraron {len(entries)}."
+        )
+
+    result: list[dict[str, str]] = []
+    for index, entry in enumerate(entries, start=1):
+        day = entry["day"].strip()
+        date = entry["date"].strip()
+        month = entry["month"].strip().upper()
+        activity = entry["activity"].strip().upper()
+        if not day or not date or not month:
+            raise RuntimeError(f"Faltan datos de fecha en el día {index} de la previsión.")
+        if activity not in {"ALTA", "MEDIA", "BAJA"}:
+            raise RuntimeError(
+                f"Actividad no reconocida en el día {index} de la previsión: {activity!r}."
+            )
+        result.append({"day": day, "date": date, "month": month, "activity": activity})
+    return result
 
 
 def apply_privacy_choice(page: Any, source: dict[str, Any]) -> None:
@@ -287,6 +378,9 @@ def capture_all(config: dict[str, Any]) -> int:
         source["name"]: os.environ.get(source.get("url_env", ""), source["url"])
         for source in config["sources"]
     }
+    for source in config["sources"]:
+        if source.get("fishing_forecast"):
+            status["source_urls"]["Actividad de pesca"] = source["fishing_forecast"]["url"]
     errors: list[dict[str, str]] = []
     successes = 0
 
@@ -358,10 +452,40 @@ def capture_all(config: dict[str, Any]) -> int:
                                 "file": f"captures/{block['file']}",
                                 "error": str(last_error),
                             }
+                    fishing_forecast = source.get("fishing_forecast")
+                    if fishing_forecast:
+                        previous_forecast = status.get("fishing_forecast", {})
+                        try:
+                            days = extract_fishing_forecast(
+                                page,
+                                source,
+                                fishing_forecast,
+                            )
+                            status["fishing_forecast"] = {
+                                "days": days,
+                                "captured_at": datetime.now(timezone.utc).isoformat(),
+                                "source_url": fishing_forecast["url"],
+                                "error": None,
+                            }
+                        except Exception as exc:
+                            message = f"{source['name']} / fishing_forecast: {exc}"
+                            LOG.error(message)
+                            errors.append(
+                                {"id": "fishing_forecast", "message": message}
+                            )
+                            status["fishing_forecast"] = {
+                                **previous_forecast,
+                                "error": str(exc),
+                            }
                 except Exception as exc:
                     message = f"{source['name']}: no se pudo cargar {url}: {exc}"
                     LOG.error(message)
                     errors.append({"id": source["name"], "message": message})
+                    if source.get("fishing_forecast"):
+                        status["fishing_forecast"] = {
+                            **status.get("fishing_forecast", {}),
+                            "error": str(exc),
+                        }
                     for block in source["captures"]:
                         previous = status["captures"].get(block["id"], {})
                         status["captures"][block["id"]] = {

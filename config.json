@@ -50,6 +50,17 @@
       "timezone": "Europe/Madrid",
       "settle_ms": 5000,
       "retries": 2,
+      "fishing_forecast": {
+        "url": "https://tablademareas.com/es/cadiz/san-fernando/prevision/pesca",
+        "cards_selector": ".fichas .ficha",
+        "day_selector": ".text_dia",
+        "date_selector": ".dia",
+        "month_selector": ".mes",
+        "activity_selector": ".f_pez_text",
+        "expected_days": 7,
+        "settle_ms": 5000,
+        "timeout_ms": 45000
+      },
       "captures": [
         {
           "id": "presion",
