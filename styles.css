@@ -94,6 +94,8 @@ body {
 .capture-frame.is-empty .capture-zoom-hint { display: none; }
 .section-title { margin: 20px 0 10px; font-size: 16px; }
 .graph-frame { margin: 14px 0 0; }
+.wind-panel .capture-frame { overflow-x: auto; overflow-y: hidden; }
+.wind-panel .capture-frame img { width: auto; max-width: none; }
 .wind-panel .capture-frame { min-height: 95px; }
 footer { padding: 3px 5px 12px; color: var(--ink-soft); font-size: 11px; line-height: 1.5; text-align: center; }
 footer p { margin: 8px 0; }
