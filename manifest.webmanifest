@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Camposoto · parte de hoy",
+  "short_name": "Camposoto",
+  "description": "Viento y mareas para Camposoto y San Fernando.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf2f2",
+  "theme_color": "#102a36",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

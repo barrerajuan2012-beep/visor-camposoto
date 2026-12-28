@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#102a36">
+    <meta name="description" content="Previsión de viento y estado de mareas para Camposoto y San Fernando.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <title>Camposoto · parte de hoy</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SAN FERNANDO · CÁDIZ</p>
+          <h1>Camposoto <span>hoy</span></h1>
+        </div>
+        <button class="refresh" id="refresh" type="button" aria-label="Actualizar capturas">↻</button>
+      </header>
+
+      <section class="summary" aria-live="polite">
+        <div>
+          <p class="eyebrow">ÚLTIMA CAPTURA</p>
+          <p class="updated" id="updated">Comprobando…</p>
+        </div>
+        <p class="health" id="health">Conectando</p>
+      </section>
+
+      <section class="panel wind-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">VIENTO · SAN FERNANDO</p>
+            <h2>Previsión</h2>
+          </div>
+          <a class="source-link" href="https://www.windguru.cz/1366594" id="wind-link" target="_blank" rel="noopener noreferrer">Abrir fuente ↗</a>
+        </div>
+        <figure class="capture-frame">
+          <img data-capture="windguru" alt="Previsión Windguru: viento, rachas, dirección, temperatura, nubosidad y precipitación" loading="eager">
+          <figcaption class="capture-note" data-note="windguru">No se ha podido cargar la captura.</figcaption>
+        </figure>
+      </section>
+
+      <section class="panel tides-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">MAREAS · SAN FERNANDO</p>
+            <h2>Presión atmosférica</h2>
+          </div>
+          <a class="source-link" href="https://tablademareas.com/es/cadiz/san-fernando" id="tides-link" target="_blank" rel="noopener noreferrer">Abrir fuente ↗</a>
+        </div>
+        <figure class="capture-frame">
+          <img data-capture="presion" alt="Presión atmosférica en hPa, tendencia y estado de pesca" loading="lazy">
+          <figcaption class="capture-note" data-note="presion">No se ha podido cargar la captura.</figcaption>
+        </figure>
+        <h2 class="section-title">Estado actual de la marea</h2>
+        <figure class="capture-frame">
+          <img data-capture="estado-marea" alt="Estado actual de la marea, pleamar o bajamar, cuenta atrás y horas de sol" loading="lazy">
+          <figcaption class="capture-note" data-note="estado-marea">No se ha podido cargar la captura.</figcaption>
+        </figure>
+        <h2 class="section-title">Curva de mareas</h2>
+        <figure class="capture-frame graph-frame">
+          <img data-capture="curva-mareas" alt="Gráfica diaria de la curva de mareas con marcas de sol" loading="lazy">
+          <figcaption class="capture-note" data-note="curva-mareas">No se ha podido cargar la captura.</figcaption>
+        </figure>
+        <h2 class="section-title">Actividad del día</h2>
+        <figure class="capture-frame">
+          <img data-capture="actividad" alt="Gráfico de barras de actividad solunar del día" loading="lazy">
+          <figcaption class="capture-note" data-note="actividad">No se ha podido cargar la captura.</figcaption>
+        </figure>
+      </section>
+
+      <footer>
+        <p>Datos orientativos. Consulta las fuentes originales para confirmar la previsión.</p>
+        <button id="install" class="install" type="button" hidden>Instalar en el iPhone</button>
+      </footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>

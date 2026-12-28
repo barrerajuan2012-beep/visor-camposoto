@@ -1,0 +1,5 @@
+.venv/
+.capture-state/
+__pycache__/
+*.py[cod]
+capture.log

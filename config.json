@@ -1,0 +1,83 @@
+{
+  "sources": [
+    {
+      "name": "Windguru",
+      "url": "https://www.windguru.cz/1366594",
+      "url_env": "WINDGURU_URL",
+      "storage_state": ".capture-state/windguru.json",
+      "privacy_controls": {
+        "settings_button": "Fines",
+        "reject_button": "Rechazar todo"
+      },
+      "blocking_texts": [
+        "Valoramos su privacidad"
+      ],
+      "viewport": {
+        "width": 1920,
+        "height": 1100
+      },
+      "locale": "es-ES",
+      "timezone": "Europe/Madrid",
+      "settle_ms": 7000,
+      "retries": 2,
+      "captures": [
+        {
+          "id": "windguru",
+          "file": "windguru.png",
+          "selector": "table.tabulka",
+          "timeout_ms": 20000,
+          "retries": 2
+        }
+      ]
+    },
+    {
+      "name": "Tabla de mareas",
+      "url": "https://tablademareas.com/es/cadiz/san-fernando",
+      "url_env": "TIDES_URL",
+      "storage_state": ".capture-state/mareas.json",
+      "privacy_controls": {
+        "settings_button": "MÁS OPCIONES",
+        "reject_button": "BLOQUEAR TODO"
+      },
+      "blocking_texts": [
+        "Su privacidad es importante para nosotros"
+      ],
+      "viewport": {
+        "width": 1920,
+        "height": 1100
+      },
+      "locale": "es-ES",
+      "timezone": "Europe/Madrid",
+      "settle_ms": 5000,
+      "retries": 2,
+      "captures": [
+        {
+          "id": "presion",
+          "file": "presion.png",
+          "selector": "#conjunto_barometro",
+          "timeout_ms": 20000
+        },
+        {
+          "id": "estado-marea",
+          "file": "estado-marea.png",
+          "selector": ".grafico_estado_actual_fondo",
+          "crop_width_selector": ".grafico_estado_actual_texto",
+          "crop_bottom": 130,
+          "timeout_ms": 20000
+        },
+        {
+          "id": "curva-mareas",
+          "file": "curva-mareas.png",
+          "selector": ".grafico_pleamares_bajamares.margen_grafico_pleamares",
+          "timeout_ms": 20000
+        },
+        {
+          "id": "actividad",
+          "file": "actividad.png",
+          "selector": ".grafico_solunar",
+          "timeout_ms": 20000
+        }
+      ]
+    }
+  ]
+}
