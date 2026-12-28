@@ -1,6 +1,6 @@
 # Visor diario de Camposoto
 
-Página móvil instalable con cinco recortes PNG: tabla de viento Windguru, presión, estado actual de marea, curva y actividad solunar. El script captura solo esos bloques de las páginas de San Fernando; en la preparación inicial selecciona las opciones explícitas de rechazo de cookies opcionales. No intenta eludir controles anti-bot. Un error conserva los PNG anteriores, queda escrito en `captures/status.json` y devuelve código de salida distinto de cero.
+Página móvil instalable con cinco recortes PNG: tabla de viento Windguru, presión, estado actual de marea, curva y actividad solunar. En móvil, cada imagen se ajusta al ancho de la tarjeta; tóquela para abrirla a tamaño completo. El script captura solo esos bloques de las páginas de San Fernando; en la preparación inicial selecciona las opciones explícitas de rechazo de cookies opcionales. No intenta eludir controles anti-bot. Un error conserva los PNG anteriores, queda escrito en `captures/status.json` y devuelve código de salida distinto de cero.
 
 ## Preparación
 

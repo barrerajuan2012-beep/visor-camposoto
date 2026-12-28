@@ -28,7 +28,10 @@ function showCaptureState(captureId, capture) {
       : "La imagen aún no está publicada.";
   };
   image.onload = () => frame.classList.remove("is-empty");
-  image.src = `${capture.file}?v=${encodeURIComponent(capture.captured_at || "latest")}`;
+  const imageUrl = `${capture.file}?v=${encodeURIComponent(capture.captured_at || "latest")}`;
+  image.src = imageUrl;
+  const originalLink = image.closest("[data-full-image]");
+  if (originalLink) originalLink.href = imageUrl;
   if (capture.error) {
     note.textContent = `Último intento fallido. Se muestra la última captura válida (${formatDate(capture.captured_at)}).`;
   } else {

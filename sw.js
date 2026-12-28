@@ -1,4 +1,4 @@
-const CACHE_NAME = "camposoto-v2";
+const CACHE_NAME = "camposoto-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
