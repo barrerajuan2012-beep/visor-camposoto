@@ -3,6 +3,9 @@ const refreshButton = document.querySelector("#refresh");
 const updatedLabel = document.querySelector("#updated");
 const healthLabel = document.querySelector("#health");
 const installButton = document.querySelector("#install");
+const shareButton = document.querySelector("#share");
+const shareStatus = document.querySelector("#share-status");
+const shareUrl = document.querySelector("#share-url");
 let updateInProgress = false;
 
 function showCaptureState(captureId, capture) {
@@ -100,6 +103,41 @@ async function updateDashboard() {
 }
 
 refreshButton.addEventListener("click", updateDashboard);
+shareButton.addEventListener("click", async () => {
+  shareStatus.textContent = "";
+  shareUrl.hidden = true;
+
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: "Camposoto hoy",
+        text: "Parte diario de viento y mareas.",
+        url: window.location.href,
+      });
+      shareStatus.textContent = "Enlace compartido.";
+    } catch (error) {
+      if (error.name === "AbortError") {
+        shareStatus.textContent = "Compartir cancelado.";
+      } else {
+        shareUrl.value = window.location.href;
+        shareUrl.hidden = false;
+        shareUrl.select();
+        shareStatus.textContent = `No se pudo abrir el menú para compartir: ${error.message}. Copia el enlace seleccionado.`;
+      }
+    }
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    shareStatus.textContent = "Enlace copiado. Pégalo en el mensaje que quieras enviar.";
+  } catch (error) {
+    shareUrl.value = window.location.href;
+    shareUrl.hidden = false;
+    shareUrl.select();
+    shareStatus.textContent = `No se pudo copiar automáticamente: ${error.message}. Selecciona y copia este enlace.`;
+  }
+});
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateDashboard();
 });

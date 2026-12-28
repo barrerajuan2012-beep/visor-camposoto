@@ -18,8 +18,24 @@
           <p class="eyebrow">SAN FERNANDO · CÁDIZ</p>
           <h1>Camposoto <span>hoy</span></h1>
         </div>
-        <button class="refresh" id="refresh" type="button" aria-label="Actualizar capturas">↻</button>
+        <div class="header-actions">
+          <button class="share" id="share" type="button" aria-label="Compartir visor" title="Compartir visor">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <path d="m8.6 13.5 6.8 4M15.4 6.5 8.6 10.5"></path>
+            </svg>
+            <span class="share-label">Compartir</span>
+          </button>
+          <button class="refresh" id="refresh" type="button" aria-label="Actualizar capturas">↻</button>
+        </div>
       </header>
+
+      <div class="share-feedback">
+        <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+        <input id="share-url" class="share-url" type="url" readonly hidden aria-label="Enlace para compartir">
+      </div>
 
       <section class="summary" aria-live="polite">
         <div>
@@ -89,6 +105,7 @@
 
       <footer>
         <p>Datos orientativos. Consulta las fuentes originales para confirmar la previsión.</p>
+        <p class="credit">Creado por barrerajuan</p>
         <button id="install" class="install" type="button" hidden>Instalar en el iPhone</button>
       </footer>
     </main>

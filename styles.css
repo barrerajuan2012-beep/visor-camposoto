@@ -29,13 +29,36 @@ body {
   gap: 16px;
 }
 
-.topbar { color: white; padding: 18px 4px 22px; }
+.topbar { color: white; padding: 18px 4px 22px; gap: 10px; }
 .topbar h1 { margin: 3px 0 0; font-size: clamp(29px, 8vw, 40px); letter-spacing: -1.6px; }
 .topbar h1 span { color: #f0ad79; font-weight: 450; }
 .eyebrow { margin: 0; color: var(--ink-soft); font-size: 10px; font-weight: 750; letter-spacing: 1.15px; }
 .topbar .eyebrow { color: #b7c8ce; }
 
+.header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+.share {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  border: 1px solid #45606a;
+  border-radius: 999px;
+  color: white;
+  background: #1b3a47;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.share svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.share-label { display: none; }
+.share:active { transform: scale(.96); }
+
 .refresh {
+  flex: 0 0 auto;
   width: 44px;
   height: 44px;
   border: 1px solid #45606a;
@@ -47,6 +70,12 @@ body {
   cursor: pointer;
 }
 .refresh:active { transform: rotate(30deg); }
+
+.share-status:empty { display: none; }
+.share-feedback { margin: 0 4px 8px; }
+.share-status { margin: 0 0 6px; color: var(--ink-soft); font-size: 12px; line-height: 1.4; }
+.share-url { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink-soft); background: white; font: inherit; font-size: 12px; }
+.share-url[hidden] { display: none; }
 
 .summary {
   min-height: 70px;
@@ -99,12 +128,20 @@ body {
 .wind-panel .capture-frame { min-height: 95px; }
 footer { padding: 3px 5px 12px; color: var(--ink-soft); font-size: 11px; line-height: 1.5; text-align: center; }
 footer p { margin: 8px 0; }
+.credit { font-weight: 650; }
 .install { padding: 10px 14px; border: 0; border-radius: 10px; color: white; background: #1a667b; font: inherit; font-weight: 700; }
 
 @media (min-width: 560px) {
   body { padding-right: 22px; padding-left: 22px; }
   .panel { padding: 21px; }
   .graph-frame { margin-top: 18px; }
+  .share { width: auto; padding: 0 12px; }
+  .share-label { display: inline; }
+}
+
+@media (max-width: 359px) {
+  .topbar h1 { font-size: 24px; }
+  .share, .refresh { width: 40px; height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
