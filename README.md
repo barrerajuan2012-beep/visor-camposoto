@@ -38,7 +38,7 @@ Abre `http://localhost:8000`. El dashboard vuelve a consultar el estado al abrir
 
 En este equipo ya está creada la tarea `CamposotoDailyCapture`, diaria a las 06:00. Ejecuta `powershell.exe -NoProfile -ExecutionPolicy Bypass -File publish_daily.ps1` desde la carpeta del proyecto. El script captura los bloques, publica solo `captures/` y no sube `.capture-state/` (cookies/sesión). El usuario debe tener sesión iniciada y el PC estar encendido y conectado a Internet. Si el equipo estaba apagado, intenta ejecutarla al volver a estar disponible.
 
-El workflow `.github/workflows/deploy.yml` publica el dashboard en GitHub Pages cuando hay cambios en `main` y solicita activar Pages automáticamente. Si GitHub no lo habilita, selecciona **Settings → Pages → Build and deployment → Source: GitHub Actions**. GitHub Pages solo sirve la página; la captura diaria se ejecuta en este PC para no compartir la sesión de cookies con terceros.
+El workflow `.github/workflows/deploy.yml` publica el dashboard en GitHub Pages cuando hay cambios en `main`. Pages debe estar habilitado en **Settings → Pages → Build and deployment → Source: GitHub Actions**. GitHub Pages solo sirve la página; la captura diaria se ejecuta en este PC para no compartir la sesión de cookies con terceros.
 
 En Linux/macOS, con el entorno ya instalado, una entrada de cron equivalente es:
 
