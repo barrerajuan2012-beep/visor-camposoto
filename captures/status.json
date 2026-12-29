@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T21:29:42.937136+00:00",
+  "updated_at": "2026-12-29T11:54:54.635971+00:00",
   "ok": true,
   "errors": [],
   "source_urls": {
@@ -10,49 +10,43 @@
   "captures": {
     "windguru": {
       "file": "captures/windguru.png",
-      "captured_at": "2026-12-28T18:05:25.823662+00:00",
+      "captured_at": "2026-12-29T11:54:42.010277+00:00",
       "source_url": "https://www.windguru.cz/1366594",
       "error": null
     },
     "presion": {
       "file": "captures/presion.png",
-      "captured_at": "2026-12-28T18:05:32.049702+00:00",
+      "captured_at": "2026-12-29T11:54:48.342885+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     },
     "estado-marea": {
       "file": "captures/estado-marea.png",
-      "captured_at": "2026-12-28T18:05:32.166860+00:00",
+      "captured_at": "2026-12-29T11:54:48.488508+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     },
     "curva-mareas": {
       "file": "captures/curva-mareas.png",
-      "captured_at": "2026-12-28T18:05:32.318074+00:00",
+      "captured_at": "2026-12-29T11:54:49.043685+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     },
     "actividad": {
       "file": "captures/actividad.png",
-      "captured_at": "2026-12-28T18:05:32.451966+00:00",
+      "captured_at": "2026-12-29T11:54:49.178700+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     },
     "coeficiente-mareas": {
       "file": "captures/coeficiente-mareas.png",
-      "captured_at": "2026-12-28T21:12:12.522916+00:00",
+      "captured_at": "2026-12-29T11:54:48.821984+00:00",
       "source_url": "https://tablademareas.com/es/cadiz/san-fernando",
       "error": null
     }
   },
   "fishing_forecast": {
     "days": [
-      {
-        "day": "Lunes",
-        "date": "28",
-        "month": "DIC",
-        "activity": "MEDIA"
-      },
       {
         "day": "Martes",
         "date": "29",
@@ -88,9 +82,15 @@
         "date": "03",
         "month": "ENE",
         "activity": "MEDIA"
+      },
+      {
+        "day": "Lunes",
+        "date": "04",
+        "month": "ENE",
+        "activity": "ALTA"
       }
     ],
-    "captured_at": "2026-12-28T21:29:42.937136+00:00",
+    "captured_at": "2026-12-29T11:54:54.429645+00:00",
     "source_url": "https://tablademareas.com/es/cadiz/san-fernando/prevision/pesca",
     "error": null
   }
